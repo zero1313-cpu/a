@@ -29,8 +29,9 @@ class IntentRouter {
         if (Regex("\\b(save|remember|yaad rakh|note kar|memorize)\\b").containsMatchIn(text) && !Regex("\\bremind\\b").containsMatchIn(text)) {
             return RoutedIntent(IntentType.COMMAND, action = "save_note", params = mapOf("text" to raw), confidence = 0.9f)
         }
-        if (Regex("\\b(show|list|search|find|dikhao|dhundo)\\b.*\\b(memory|memories|notes|note|yaadein)\\b").containsMatchIn(text) ||
-            Regex("\\b(memory|memories|notes)\\b.*\\b(show|list|search|find)\\b").containsMatchIn(text)) {
+        val hasFileTerm = Regex("\\b(file|files|pdf|photo|image|video|document|doc)\\b").containsMatchIn(text)
+        if (!hasFileTerm && (Regex("\\b(show|list|search|find|dikhao|dhundo)\\b.*\\b(memory|memories|notes|note|yaadein)\\b").containsMatchIn(text) ||
+            Regex("\\b(memory|memories|notes)\\b.*\\b(show|list|search|find)\\b").containsMatchIn(text))) {
             val q = raw.substringAfterLast(":").takeIf { it.length < raw.length }?.trim() ?: ""
             return RoutedIntent(IntentType.COMMAND, action = "search_notes", params = mapOf("query" to q), confidence = 0.85f)
         }
