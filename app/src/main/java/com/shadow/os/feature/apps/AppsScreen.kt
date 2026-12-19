@@ -39,13 +39,16 @@ fun AppsScreen(onBack: () -> Unit) {
                 if (status.isNotBlank()) Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             }
             items(filtered, key = { it.packageName }) { a ->
-                Card(Modifier.fillMaxWidth(), onClick = {
-                    scope.launch {
-                        val r = withContext(Dispatchers.IO) { app.container.appLauncher.launchPackage(a.packageName, a.label) }
-                        status = r.message
-                        app.container.audit.log("APP", "launch", "${a.label}: ${r.message}", r.ok)
-                    }
-                }) {
+                Card(
+                    onClick = {
+                        scope.launch {
+                            val r = withContext(Dispatchers.IO) { app.container.appLauncher.launchPackage(a.packageName, a.label) }
+                            status = r.message
+                            app.container.audit.log("APP", "launch", "${a.label}: ${r.message}", r.ok)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Column(Modifier.padding(12.dp)) {
                         Text(a.label, fontWeight = FontWeight.Medium)
                         Text(a.packageName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
